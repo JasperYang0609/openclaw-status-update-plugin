@@ -100,3 +100,9 @@ Validated in Discord thread and global-channel workflows:
 - Long-task and short-task tests showed status updates arriving before the final answer.
 - Thread-only rollout was tested first, then promoted to global Discord channel policy.
 - Reasoning-state-change summaries were tested without exposing hidden chain-of-thought.
+
+## Maintainer use of Codex
+
+This project is maintained as part of the OpenClaw ecosystem. We plan to use Codex to review pull requests, test plugin compatibility across OpenClaw releases, improve fallback behavior, and keep installation instructions aligned with current plugin discovery behavior.
+
+API-assisted maintenance should focus on issue triage, regression tests, documentation updates, and release notes. Codex should not be used to expose hidden chain-of-thought, raw commands, secrets, or sensitive customer paths in status messages.
