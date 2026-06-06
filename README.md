@@ -90,29 +90,29 @@ Suggested prompt snippet:
 當使用者交辦任何任務、要求查詢、分析、修改、設定、寫程式、測試、整理、判斷或需要助理採取行動時，助理都必須用繁體中文給使用者可讀的短狀態更新；不再限定長任務。狀態更新採 event-based，不採固定長間隔。每當動作改變、階段切換、發現關鍵線索、工具失敗、改用新方法、卡住、恢復、準備驗證或完成時，都應更新。此外，當任務中的假設、策略、風險判斷、驗證方式、信心程度或下一步計畫發生明顯變更時，也要回報「思路狀態變更與決策依據摘要」。狀態更新只公開目前階段、遇到的狀況、改用方式、思路狀態變更摘要、下一步；不要公開 chain-of-thought、完整推理、敏感路徑、token、raw command 或秘密。
 ```
 
-### UI card policy: `status_update_ui` (>3 tool calls rule)
+### UI card policy: `status_update_ui` (per-turn rule)
 
 When the companion `status_update_ui` tool is available (provided by the
 `status-update-ui-lab` extension or equivalent), apply the following stricter
 rule on top of the text-based policy above:
 
-- If the assistant's response involves **more than 3 tool calls** for a single
-  user-assigned task, it MUST send at least:
+- **Every assistant turn** (every time the assistant produces a reply to a
+  user message) MUST send at least **1** `status_update_ui` card. The rule is
+  per-turn, not per-tool-call and not per-task.
+- For multi-step tasks, prefer at least:
   - **1 startup card** at task start (summarize goal + step count)
   - **1 completion card** at task end (summarize result)
-- The rule counts ALL tool invocations (Bash, file IO, search, MCP, schema
-  loads, etc.), not just heavyweight ones.
-- The rule is based on tool-call count, not elapsed time — fast multi-step
-  tasks (e.g. verify + commit + push that each take seconds) still require
-  both cards.
-- Inline text progress between tool calls does NOT replace the cards. Discord
-  text gets scrolled off; UI cards remain as anchor points.
-- Intermediate step cards are optional and at the assistant's discretion.
+- For single-step or purely conversational turns, **1 summary card** at the
+  end of the turn is sufficient.
+- The rule is not gated by tool-call count, elapsed time, or whether the turn
+  produced material changes — even a pure Q&A reply requires a card.
+- Inline text progress between tool calls does NOT replace the card. Discord
+  text gets scrolled off; UI cards remain as anchor points the user can scan
+  later to navigate the conversation.
 - Cards follow the same disclosure rules as text updates (no chain-of-thought,
   secrets, raw commands, or sensitive paths).
 
-Tasks of 3 or fewer tool calls are NOT required to send UI cards, though the
-text-based `status_update` policy above still applies.
+This per-turn rule supersedes the earlier "more than 3 tool calls" threshold.
 
 ## Tested behavior
 
