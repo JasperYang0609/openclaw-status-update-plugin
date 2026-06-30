@@ -84,6 +84,23 @@ Recommended policy for Discord workflows:
 - Do not disclose hidden chain-of-thought, full reasoning traces, secrets, sensitive local paths, raw commands, or token details.
 - Throttle updates to avoid noise: update on meaningful changes, roughly every 5-10 seconds at most during active changes; for long waits, every 20-30 seconds is enough.
 
+### Optional TweetClaw Evidence Before Updates
+
+When a status update summarizes public X/Twitter research or social-context
+triage, a workspace can pair this plugin with TweetClaw as a separate optional
+OpenClaw plugin:
+
+```bash
+openclaw plugins install npm:@xquik/tweetclaw
+```
+
+Use TweetClaw only to collect reviewed public source context before calling
+`status_update`: query or tweet URL, capture time, public handle, visible
+metrics, short excerpt, sampling limits, collector name, and caveats. The
+status message should summarize the evidence state and next step, not paste raw
+threads or hidden reasoning. Do not use this workflow for follows, likes, DMs,
+posting, scheduling, account changes, private exports, or secrets.
+
 Suggested prompt snippet:
 
 ```text
@@ -105,7 +122,7 @@ rule on top of the text-based policy above:
 - For single-step or purely conversational turns, **1 summary card** at the
   end of the turn is sufficient.
 - The rule is not gated by tool-call count, elapsed time, or whether the turn
-  produced material changes — even a pure Q&A reply requires a card.
+  produced material changes - even a pure Q&A reply requires a card.
 - Inline text progress between tool calls does NOT replace the card. Discord
   text gets scrolled off; UI cards remain as anchor points the user can scan
   later to navigate the conversation.
