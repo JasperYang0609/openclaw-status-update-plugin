@@ -1,5 +1,4 @@
 import { definePluginEntry } from "openclaw/plugin-sdk/plugin-entry";
-import { Type } from "typebox";
 
 const DEFAULT_PREFIX = "狀態更新：";
 const DEFAULT_MAX_LENGTH = 240;
@@ -42,13 +41,19 @@ export default definePluginEntry({
       name: "status_update",
       description:
         "Send a concise Traditional Chinese progress update to the current conversation. Use for multi-step or long-running work when the user asked for live status. Do not include chain-of-thought, raw commands, secrets, or sensitive local paths.",
-      parameters: Type.Object({
-        message: Type.String({
-          description:
-            "Short Traditional Chinese status summary. Mention current phase, key blocker/change, and next step when useful. Do not include raw commands, secrets, or chain-of-thought.",
-          minLength: 1,
-        }),
-      }),
+      parameters: {
+        type: "object",
+        additionalProperties: false,
+        required: ["message"],
+        properties: {
+          message: {
+            type: "string",
+            minLength: 1,
+            description:
+              "Short Traditional Chinese status summary. Do not include raw commands, secrets, or private reasoning.",
+          },
+        },
+      },
       async execute(_toolCallId, params) {
         const rawMessage = params?.message;
         const pluginConfig = api.pluginConfig ?? {};
@@ -58,7 +63,7 @@ export default definePluginEntry({
           : DEFAULT_MAX_LENGTH;
         const silent = typeof pluginConfig.silent === "boolean" ? pluginConfig.silent : true;
 
-        const body = clampLength(normalizeText(rawMessage), maxLength);
+        const body = typeof rawMessage === "string" ? clampLength(normalizeText(rawMessage), maxLength) : "";
         if (!body) {
           return {
             content: [{ type: "text", text: "status_update failed: message is empty." }],

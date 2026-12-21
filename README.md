@@ -27,13 +27,19 @@ Safety expectations:
 - Do not include secrets.
 - Do not include sensitive local paths.
 
-## Install
+## 客戶直接安裝 · v0.2.1
 
-```bash
-openclaw plugins install /path/to/openclaw-status-update-plugin
-openclaw plugins enable status-update
-openclaw gateway restart
+標準 OpenClaw 環境，免改原始碼、免補相依套件。新安裝請在終端機執行：
+
+```sh
+openclaw plugins install git:github.com/JasperYang0609/openclaw-status-update-plugin@v0.2.1
 ```
+
+先核對來源與能力，僅在信任時同意。也可下載 [本版發行附件](https://github.com/JasperYang0609/openclaw-status-update-plugin/releases/tag/v0.2.1)，在下載資料夾執行 `openclaw plugins install ./openclaw-status-update-0.2.1.tgz`。兩者擇一。勿重複安裝或強制覆蓋舊版。
+
+用 `openclaw plugins inspect status-update --runtime --json` 查 `status: loaded` 及 `toolNames` 包含 `status_update`。若管理員有設定工具白名單，請保留原設定並由管理員確認是否開放。依宿主提示在安全時段重載；CLI 註冊不等於頻道已收到訊息。請在自己的測試對話要求『送一則文字進度：安裝驗收』，確認只有該對話收到。這是文字工具，不會自行啟動定時提醒。
+
+升級前保留原先的安裝來源及設定；若已存在同名外掛先停止，請由管理員依官方管理流程更新。出現錯誤可停用 `openclaw plugins disable status-update`，在安全時段重載後，按備份恢復原版。以下設定僅為特定環境說明，請勿整份覆蓋。
 
 ## Recommended OpenClaw config
 
@@ -65,7 +71,7 @@ For Discord, if you use this plugin for explicit status updates, consider turnin
 }
 ```
 
-## OpenClaw core note
+## Historical note (2026.5.7 only — do not patch current OpenClaw)
 
 In OpenClaw 2026.5.7, plugin discovery may not include tools that are only added through `tools.alsoAllow` unless the core tool construction pipeline includes `alsoAllow` in the plugin discovery allowlist.
 

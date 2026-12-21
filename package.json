@@ -1,13 +1,10 @@
 {
   "name": "openclaw-status-update",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "description": "OpenClaw native plugin that exposes a status_update tool for concise in-channel progress and reasoning-state-change updates.",
   "license": "UNLICENSED",
   "private": true,
-  "dependencies": {
-    "typebox": "1.1.37"
-  },
   "peerDependencies": {
     "openclaw": ">=2026.5.7"
   },
@@ -25,5 +22,8 @@
     "index.js",
     "openclaw.plugin.json",
     "README.md"
-  ]
+  ],
+  "scripts": {
+    "test": "node --test tests/status-update.test.mjs"
+  }
 }

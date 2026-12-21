@@ -3,7 +3,7 @@
   "kind": "tools",
   "name": "Status Update",
   "description": "Provides a status_update tool that posts concise Traditional Chinese progress and reasoning-state-change updates to the current conversation route.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "contracts": {
     "tools": [
       "status_update"
